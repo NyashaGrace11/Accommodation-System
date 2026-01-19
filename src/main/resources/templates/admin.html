@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin dashboard for student accommodation management.">
+    <meta name="author" content="Student Accommodation System">
+    <title>Admin - Student Accommodation System</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header role="banner">
+    <h1>Student Accommodation Portal</h1>
+    <nav role="navigation" aria-label="Main navigation">
+        <ul>
+            <li><a th:href="@{/}">Home</a></li>
+            <li><a th:href="@{/accommodations}">Accommodation</a></li>
+            <li><a th:href="@{/apply}">Apply</a></li>
+            <li><a th:href="@{/login}">Login</a></li>
+            <li><a th:href="@{/admin}" aria-current="page">Admin</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main id="main-content" role="main">
+    <div class="admin-container">
+        <h1>Admin Dashboard</h1>
+        <p class="subtitle">Manage accommodations and student applications.</p>
+
+        <!-- Dashboard Stats -->
+        <section class="dashboard-stats" aria-labelledby="stats-heading">
+            <h2 id="stats-heading" class="sr-only">Dashboard Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🏠</div>
+                    <div class="stat-content">
+                        <h3>Total Accommodations</h3>
+                        <p class="stat-number">12</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-content">
+                        <h3>Pending Applications</h3>
+                        <p class="stat-number">8</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <h3>Approved Applications</h3>
+                        <p class="stat-number">24</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-content">
+                        <h3>Total Students</h3>
+                        <p class="stat-number">156</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Management Tabs -->
+        <section class="admin-section" aria-labelledby="management-heading">
+            <h2 id="management-heading">Management Controls</h2>
+
+            <div class="tabs">
+                <button class="tab-button active" data-tab="accommodations" aria-selected="true">
+                    Accommodations
+                </button>
+                <button class="tab-button" data-tab="applications" aria-selected="false">
+                    Applications
+                </button>
+                <button class="tab-button" data-tab="users" aria-selected="false">
+                    Users
+                </button>
+            </div>
+
+            <!-- Accommodations Tab -->
+            <div id="accommodations" class="tab-content active">
+                <div class="tab-header">
+                    <h3>Accommodations Management</h3>
+                    <button class="btn btn-primary" aria-label="Add new accommodation">
+                        + Add Accommodation
+                    </button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="admin-table" aria-label="Accommodations list">
+                        <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Price/Month</th>
+                            <th>Available</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>Varsity Heights</td>
+                            <td>Single Room</td>
+                            <td>$120</td>
+                            <td>5</td>
+                            <td><span class="badge active">Active</span></td>
+                            <td>
+                                <button class="btn-action edit" aria-label="Edit Varsity Heights">Edit</button>
+                                <button class="btn-action delete" aria-label="Delete Varsity Heights">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Midlands Park</td>
+                            <td>Shared Room</td>
+                            <td>$80</td>
+                            <td>3</td>
+                            <td><span class="badge active">Active</span></td>
+                            <td>
+                                <button class="btn-action edit" aria-label="Edit Midlands Park">Edit</button>
+                                <button class="btn-action delete" aria-label="Delete Midlands Park">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Campus Court</td>
+                            <td>Studio</td>
+                            <td>$150</td>
+                            <td>0</td>
+                            <td><span class="badge inactive">Inactive</span></td>
+                            <td>
+                                <button class="btn-action edit" aria-label="Edit Campus Court">Edit</button>
+                                <button class="btn-action delete" aria-label="Delete Campus Court">Delete</button>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Applications Tab -->
+            <div id="applications" class="tab-content">
+                <div class="tab-header">
+                    <h3>Student Applications</h3>
+                    <select class="filter-select" aria-label="Filter applications by status">
+                        <option value="">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="admin-table" aria-label="Student applications list">
+
+                        <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Email</th>
+                            <th>Accommodation</th>
+                            <th>Status</th>
+                            <th>Date Applied</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="applicant : ${applications}">
+                            <td th:text="${applicant.fullName}"></td>
+                            <td th:text="${applicant.email}"></td>
+                            <td th:text="${applicant.accommodation}"></td>
+                            <td>
+                                <span th:text="${applicant.status}" th:classappend="'badge ' + ${applicant.status.toLowerCase()}"></span>
+                            </td>
+                            <td th:text="${#dates.format(applicant.appliedAt, 'yyyy-MM-dd')}"></td>
+                            <td>
+                                <form th:action="@{/admin/applications/{id}/approve(id=${applicant.id})}" method="post">
+                                    <button class="btn-action approve">Approve</button>
+                                </form>
+
+                                <form th:action="@{/admin/applications/{id}/reject(id=${applicant.id})}" method="post">
+                                    <button class="btn-action reject">Reject</button>
+                                </form>
+
+                            </td>
+                        </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tenants Tab -->
+            <div id="users" class="tab-content">
+                <div class="tab-header">
+                    <h3>User Management</h3>
+                    <button class="btn btn-primary" aria-label="Add new user">
+                        + Add User
+                    </button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="admin-table" aria-label="Tenants list">
+                        <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone Number</th>
+                            <th>Student ID</th>
+                            <th>Room Type</th>
+                            <th>Start Date</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="tenant : ${approvedTenants}">
+                            <td th:text="${tenant.fullName}"></td>
+                            <td th:text="${tenant.email}">admin@accommodation.com</td>
+                            <td th:text="${tenant.phone}">0712345678</td>
+                            <td th:text="${tenant.studentId}">Administrator</td>
+                            <td th:text="${tenant.roomType}"><span class="badge active">Active</span></td>
+                            <td th:text="${tenant.startDate}">2025-12-01</td>
+                            <td>
+                                <button class="btn-action edit" aria-label="Edit Admin User">Edit</button>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer role="contentinfo">
+    <p>&copy; 2026 Student Accommodation System</p>
+</footer>
+
+<script th:src="@{/admin.js}"></script>
+</body>
+</html>

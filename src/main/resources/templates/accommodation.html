@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse available student accommodations.">
+    <meta name="author" content="Student Accommodation System">
+    <title>Accommodation - Student Accommodation System</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header role="banner">
+    <h1>Student Accommodation Portal</h1>
+    <nav role="navigation" aria-label="Main navigation">
+        <ul>
+            <li><a th:href="@{/}">Home</a></li>
+            <li><a th:href="@{/accommodations}">Accommodation</a></li>
+            <li><a th:href="@{/apply}">Apply</a></li>
+            <li><a th:href="@{/login}">Login</a></li>
+            <li><a th:href="@{/admin}" aria-current="page">Admin</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main id="main-content" role="main">
+    <h1>Available Accommodations</h1>
+    <p>Browse our selection of student housing options.</p>
+
+    <section aria-labelledby="rooms-heading">
+        <h2 id="rooms-heading">Rooms & Flats</h2>
+
+        <div class="accommodation-grid">
+            <article class="accommodation-card">
+                <h3>Varsity Heights</h3>
+                <div class="accommodation-details">
+                    <dl>
+                        <dt>Room Type:</dt>
+                        <dd>Single Room</dd>
+                        <dt>Price:</dt>
+                        <dd>$120 per month</dd>
+                        <dt>Status:</dt>
+                        <dd><span class="status-badge available">Available</span></dd>
+                    </dl>
+                </div>
+                <a href="apply.html" class="btn btn-primary">Apply Now</a>
+            </article>
+
+            <article class="accommodation-card">
+                <h3>Midlands Park</h3>
+                <div class="accommodation-details">
+                    <dl>
+                        <dt>Room Type:</dt>
+                        <dd>Shared Room</dd>
+                        <dt>Price:</dt>
+                        <dd>$80 per month</dd>
+                        <dt>Status:</dt>
+                        <dd><span class="status-badge available">Available</span></dd>
+                    </dl>
+                </div>
+                <a href="apply.html" class="btn btn-primary">Apply Now</a>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer role="contentinfo">
+    <p>&copy; 2026 Student Accommodation System</p>
+</footer>
+</body>
+</html>

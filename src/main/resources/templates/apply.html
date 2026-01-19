@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Apply for student accommodation online.">
+    <meta name="author" content="Student Accommodation System">
+    <title>Apply - Student Accommodation System</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header role="banner">
+    <h1>Student Accommodation Portal</h1>
+    <nav role="navigation" aria-label="Main navigation">
+        <ul>
+            <li><a th:href="@{/}">Home</a></li>
+            <li><a th:href="@{/accommodations}">Accommodation</a></li>
+            <li><a th:href="@{/apply}" aria-current="page">Apply</a></li>
+            <li><a th:href="@{/login}">Login</a></li>
+            <li><a th:href="@{/admin}">Admin</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main id="main-content" role="main">
+    <h1>Apply for Accommodation</h1>
+    <p>Fill out the form below to apply for student accommodation.</p>
+
+    <form th:action="@{/apply}"
+          th:object="${applying}"
+          method="post"
+          aria-label="Accommodation application form"
+          class="application-form">
+
+        <!-- Personal Information Section -->
+        <fieldset>
+            <legend>Personal Information</legend>
+
+            <div class="form-group">
+                <label for="fullname">Full Name <span aria-label="required">*</span></label>
+                <input type="text" th:field="*{fullName}" id="fullname" name="fullname" required aria-required="true">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address <span aria-label="required">*</span></label>
+                <input type="email" th:field="*{email}" id="email" name="email" required aria-required="true">
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number <span aria-label="required">*</span></label>
+                <input type="tel" th:field="*{phone}" id="phone" name="phone" required aria-required="true">
+            </div>
+
+            <div class="form-group">
+                <label for="dob">Date of Birth <span aria-label="required">*</span></label>
+                <input type="date" th:field="*{dateOfBirth}"  id="dob" name="dob" required aria-required="true">
+            </div>
+        </fieldset>
+
+        <!-- Student Information Section -->
+        <fieldset>
+            <legend>Student Information</legend>
+
+            <div class="form-group">
+                <label for="studentid">Student ID <span aria-label="required">*</span></label>
+                <input type="text" th:field="*{studentId}" id="studentid" name="studentid" required aria-required="true">
+            </div>
+
+            <div class="form-group">
+                <label for="university">University/College <span aria-label="required">*</span></label>
+                <input type="text" th:field="*{university}" id="university" name="university" required aria-required="true">
+            </div>
+
+            <div class="form-group">
+                <label for="course">Course of Study <span aria-label="required">*</span></label>
+                <input type="text" th:field="*{course}" id="course" name="course" required aria-required="true">
+            </div>
+
+            <div class="form-group">
+                <label for="year">Year of Study <span aria-label="required">*</span></label>
+                <select th:field="*{yearOfStudy}" id="year" name="year" required aria-required="true">
+                    <option value="">-- Select Year --</option>
+                    <option value="1">First Year</option>
+                    <option value="2">Second Year</option>
+                    <option value="3">Third Year</option>
+                    <option value="4">Fourth Year</option>
+                </select>
+            </div>
+        </fieldset>
+
+        <!-- Accommodation Preferences Section -->
+        <fieldset>
+            <legend>Accommodation Preferences</legend>
+
+            <div class="form-group">
+                <label for="roomtype">Preferred Room Type <span aria-label="required">*</span></label>
+                <select th:field="*{roomType}" id="roomtype" name="roomtype" required aria-required="true">
+                    <option value="">-- Select Room Type --</option>
+                    <option value="single">Single Room</option>
+                    <option value="shared">Shared Room</option>
+                    <option value="studio">Studio</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="accommodation">Select Accommodation <span aria-label="required">*</span></label>
+                <select th:field="*{accommodation}"  id="accommodation" name="accommodation" required aria-required="true">
+                    <option value="">-- Select Accommodation --</option>
+                    <option value="varsity">Varsity Heights</option>
+                    <option value="midlands">Midlands Park</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="startdate">Preferred Start Date <span aria-label="required">*</span></label>
+                <input type="date" th:field="*{startDate}" id="startdate" name="startdate" required aria-required="true">
+            </div>
+
+            <div class="form-group">
+                <label for="duration">Duration of Stay <span aria-label="required">*</span></label>
+                <select th:field="*{durationMonths}" id="duration" name="duration" required aria-required="true">
+                    <option value="">-- Select Duration --</option>
+                    <option value="3">3 Months</option>
+                    <option value="6">6 Months</option>
+                    <option value="12">12 Months</option>
+                </select>
+            </div>
+        </fieldset>
+
+        <!-- Additional Information Section -->
+        <fieldset>
+            <legend>Additional Information</legend>
+
+            <div class="form-group">
+                <label for="message">Additional Comments</label>
+                <textarea th:field="*{message}" id="message" name="message" rows="5" aria-describedby="message-hint"></textarea>
+                <small id="message-hint">Please let us know if you have any special requirements or additional information.</small>
+            </div>
+
+            <div class="form-group checkbox-group">
+                <label>
+                    <input type="checkbox" name="terms" required aria-required="true">
+                    I agree to the <a href="#" target="_blank">Terms and Conditions</a> <span aria-label="required">*</span>
+                </label>
+            </div>
+
+            <div class="form-group checkbox-group">
+                <label>
+                    <input type="checkbox" name="privacy">
+                    I have read the <a href="#" target="_blank">Privacy Policy</a>
+                </label>
+            </div>
+        </fieldset>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Submit Application</button>
+            <button type="reset" class="btn btn-secondary">Clear Form</button>
+        </div>
+    </form>
+</main>
+
+<footer role="contentinfo">
+    <p>&copy; 2026 Student Accommodation System</p>
+</footer>
+</body>
+</html>
